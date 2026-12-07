@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Madina Junaydullayevna — bepul marafon</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;color:#888}</style>
+</head><body>Yuklanmoqda...
+<script>
+(function(){
+  var V={bosh:"/",asosiy:"/asosiy/",a:"/a/",b:"/b/",e:"/e/"};
+  var keys=["bosh","asosiy","a","b","e"], done=false, k0="";
+  try{k0=localStorage.getItem("ab_v")||"";}catch(_){}
+  function go(k){
+    if(done)return; done=true;
+    if(!V[k])k=keys[Math.floor(Math.random()*keys.length)];
+    try{localStorage.setItem("ab_v",k);}catch(_){}
+    location.replace(V[k]+location.search+location.hash);
+  }
+  var x=new XMLHttpRequest();
+  x.open("GET","https://worker-production-48940a87.up.railway.app/split?k="+encodeURIComponent(k0),true);
+  x.timeout=2500;
+  x.onload=function(){var k="";try{k=JSON.parse(x.responseText).v;}catch(_){}go(k||k0);};
+  x.onerror=x.ontimeout=function(){go(k0);};
+  x.send();
+  setTimeout(function(){go(k0);},3000);
+})();
+</script>
+</body></html>
