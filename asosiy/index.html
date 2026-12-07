@@ -42,16 +42,6 @@
     fbq('track', 'PageView');
     </script>
   <!-- Yandex.Metrika counter -->
-  <script type="text/javascript">
-      (function(m,e,t,r,i,k,a){
-          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-          m[i].l=1*new Date();
-          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=113347925', 'ym');
-
-      ym(113347925, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-  </script>
   <!-- /Yandex.Metrika counter -->
 <style id="mobil">
 /* Tugma — asosiy landingdagidek (eski opacity-pulse o'rniga) */
@@ -74,7 +64,6 @@ body{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 24px rgba(0,0
 </style>
 </head>
 <body>
-  <noscript><div><img src="https://mc.yandex.ru/watch/113347925" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <main>
   <div id="notification" class="notification"><div id="notificationBox" class="notif-box"></div></div>
 
@@ -276,7 +265,7 @@ form.addEventListener("submit", (t) => {
   // Analytics must not prevent navigation.
   try {
     window.fbq && fbq("track", "Lead");
-    window.ym && ym(105093091, "reachGoal", "lead");
+    
   } catch (error) {
     console.warn("Lead tracking unavailable", error);
   }
@@ -295,27 +284,9 @@ function loadTrackers() {
   if (window.__trackersLoaded) return;
   window.__trackersLoaded = true;
 
-  if (!window.ym) {
-    (function (m, e, t, r, i, k, a) {
-      m[i] =
-        m[i] ||
-        function () {
-          (m[i].a = m[i].a || []).push(arguments);
-        };
-      m[i].l = 1 * new Date();
-      k = e.createElement(t);
-      a = e.getElementsByTagName(t)[0];
-      k.async = 1;
-      k.src = r;
-      a.parentNode.insertBefore(k, a);
-    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=105093091", "ym");
-  }
+  
   // Initialize this counter even when another Metrika counter loaded ym first.
-  ym(105093091, "init", {
-    clickmap: true,
-    accurateTrackBounce: true,
-    trackLinks: true,
-  });
+  
 }
 
 // Preserve the legacy pages' analytics setup.
@@ -344,7 +315,7 @@ questions.forEach(item => {
   });
 });
 </script>
-<script>/* Marafon: tugma -> rahmat sahifa -> bot (nomer formasi o'rniga) */(function(){var PG="asosiy";function go(){var q=location.search?location.search.slice(1)+"&":"";location.href="https://marafon.intimgimnastika.uz/rahmat.html?"+q+"p="+PG;}var busy=false;window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".btn.pulse,[data-register],.register");if(!b)return;e.preventDefault();e.stopPropagation();if(busy)return;busy=true;try{fbq("track","Lead")}catch(_){}try{ym(113347925,"reachGoal","lead")}catch(_){}setTimeout(function(){window.__goBot?window.__goBot(PG):go()},300);setTimeout(function(){busy=false},3000);},true);})();</script>
+<script>/* Marafon: tugma -> rahmat sahifa -> bot (nomer formasi o'rniga) */(function(){var PG="asosiy";function go(){var q=location.search?location.search.slice(1)+"&":"";location.href="https://marafon.intimgimnastika.uz/rahmat.html?"+q+"p="+PG;}var busy=false;window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".btn.pulse,[data-register],.register");if(!b)return;e.preventDefault();e.stopPropagation();if(busy)return;busy=true;try{fbq("track","Lead")}catch(_){}try{}catch(_){}setTimeout(function(){window.__goBot?window.__goBot(PG):go()},300);setTimeout(function(){busy=false},3000);},true);})();</script>
 
 <!-- Tugma: birinchi bosishda darhol javob (telefon / Instagram brauzeri) -->
 <link rel="prefetch" href="/rahmat.html">
