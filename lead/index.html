@@ -282,10 +282,9 @@ document.getElementById('f').addEventListener('submit', async (e) => {
   let already = false;
   try { already = localStorage.getItem(key) === '1'; } catch(_) {}
 
-  btn.disabled = true; btn.textContent = 'Yuborilmoqda...';
-
   if (!isBot && !already){
-    const ok = await post({
+    // Javobni kutmaymiz: raqam fonda ketadi, odam darrov 2-qadamga o'tadi
+    post({
       phone, tg_phone: tgPhone,
       country: f1.country(),
       utm_source:   params.get('utm_source')   || '',
@@ -296,11 +295,6 @@ document.getElementById('f').addEventListener('submit', async (e) => {
       page: location.href.split('?')[0],
       referrer: document.referrer || ''
     });
-    if (!ok){
-      btn.disabled = false; btn.textContent = 'Chegirmada joy band qilish';
-      f1.error("Internet bilan muammo. Qayta urinib ko'ring.");
-      return;
-    }
     try { localStorage.setItem(key, '1'); } catch(_) {}
     if (window.fbq) fbq('track', 'Lead');
   }
@@ -319,11 +313,8 @@ btn2.addEventListener('click', async () => {
   const money = document.querySelector('input[name="money"]:checked');
   if (!money){ qBox.classList.add('bad'); msgQ.textContent = 'Variantlardan birini tanlang'; return; }
 
-  btn2.disabled = true; btn2.textContent = 'Yuborilmoqda...';
-  if (!isBot){
-    const ok = await post({type: 'update', phone: lastPhone, tg_phone: lastTgPhone, tariff: tariff.value, money: money.value});
-    if (!ok){ btn2.disabled = false; btn2.textContent = 'Davom etish'; msgQ.textContent = "Internet bilan muammo. Qayta urinib ko'ring."; return; }
-  }
+  btn2.disabled = true;
+  if (!isBot) post({type: 'update', phone: lastPhone, tg_phone: lastTgPhone, tariff: tariff.value, money: money.value});
   btn2.textContent = '✓ Qabul qilindi'; btn2.classList.add('sent');
   document.querySelectorAll('#step2 input').forEach(el => el.disabled = true);
   if (money.value === 'Yoq'){
@@ -342,7 +333,7 @@ btn2.addEventListener('click', async () => {
 async function post(data){
   try {
     await fetch(ENDPOINT, {
-      method: 'POST', mode: 'no-cors',
+      method: 'POST', mode: 'no-cors', keepalive: true,
       headers: {'Content-Type':'text/plain;charset=utf-8'},
       body: JSON.stringify(data)
     });
