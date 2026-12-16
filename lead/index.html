@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Magnit Ayol — erining yagonasi | Chegirmada yozilish</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#fbf4f2; --card:#ffffff; --ink:#2b1d22; --muted:#8a7378;
+    --accent:#c2456b; --accent-d:#a3355a; --line:#ecdfe1; --err:#c0392b; --ok:#2e8b57;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    display:flex; align-items:center; justify-content:center; padding:20px;
+  }
+  .card{
+    width:100%; max-width:440px; background:var(--card); border-radius:20px;
+    padding:32px 24px 28px; box-shadow:0 10px 40px rgba(194,69,107,.10);
+  }
+  .brand{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; text-align:center}
+  h1{font-size:24px; line-height:1.25; text-align:center; margin:4px 0 24px}
+  .h1-sub{display:block; font-size:16px; font-weight:600; line-height:1.35; color:var(--ink); margin-top:8px}
+  .sub{font-size:15px; color:var(--muted); text-align:center; line-height:1.45; margin-bottom:24px}
+  label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+  .phone{
+    display:flex; align-items:center; border:1.5px solid var(--line); border-radius:14px;
+    padding:0 14px; transition:border-color .15s;
+  }
+  .phone:focus-within{border-color:var(--accent)}
+  .phone.bad{border-color:var(--err)}
+  .prefix{
+    font-size:17px; font-weight:600; color:var(--ink); border:0; outline:0; background:transparent;
+    padding:16px 6px 16px 0; border-right:1px solid var(--line); margin-right:10px; cursor:pointer;
+    -webkit-appearance:none; appearance:none; font-family:inherit;
+  }
+  .phone input{
+    flex:1; border:0; outline:0; font-size:18px; padding:16px 0; background:transparent;
+    color:var(--ink); letter-spacing:.02em; min-width:0;
+  }
+  .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+  .msg{font-size:13px; min-height:18px; margin:6px 2px 10px; color:var(--err)}
+  .same{display:flex; align-items:center; gap:8px; font-size:14px; color:var(--ink); margin:0 0 14px; cursor:pointer}
+  .same input{width:18px; height:18px; accent-color:var(--accent)}
+  .tariffs{text-align:left; margin-bottom:8px}
+  .tf{display:flex !important; align-items:center; gap:12px; border:2px solid var(--line); border-radius:16px; padding:14px; margin-bottom:10px; cursor:pointer; color:var(--ink) !important; font-size:14px !important; transition:border-color .15s, background .15s}
+  .tf input{position:absolute; opacity:0; pointer-events:none}
+  .tf-dot{flex:none; width:22px; height:22px; border-radius:50%; border:2px solid #d8c6ca}
+  .tf-name{flex:1; font-weight:800; font-size:16px}
+  .tf-price{display:flex; flex-direction:column; align-items:flex-end; line-height:1.25}
+  .tf-price s{color:#a8999c; font-size:13px}
+  .tf-price strong{font-size:18px; color:#2e8b2e; white-space:nowrap}
+  .tf:has(input:checked){border-color:var(--accent); background:#fdf3f6}
+  .tf:has(input:checked) .tf-dot{border-color:var(--accent); background:radial-gradient(var(--accent) 45%, #fff 50%)}
+  .tariffs.bad .tf{border-color:var(--err)}
+  .step2{display:none; margin-top:6px; text-align:left}
+  .ok-line{background:#e9f7ef; color:#1f7a47; font-weight:700; border-radius:12px; padding:12px 14px; margin-bottom:18px; text-align:center}
+  .final{display:none; margin-top:14px; text-align:center; font-size:15px; color:var(--ink); line-height:1.45}
+  .q{text-align:left; margin:2px 0 4px}
+  .q-title{font-size:15px; font-weight:600; line-height:1.35; margin-bottom:10px}
+  .opt{display:flex; align-items:center; gap:10px; border:1.5px solid var(--line); border-radius:14px; padding:14px; margin-bottom:8px; font-size:15px; color:var(--ink); cursor:pointer}
+  .opt:has(input:checked){border-color:var(--accent); background:#fdf3f6}
+  .opt input{width:18px; height:18px; accent-color:var(--accent); margin:0}
+  .q.bad .opt{border-color:var(--err)}
+  .sent{background:var(--ok) !important}
+  .pay{display:none; margin-top:18px; padding:18px 16px; border-radius:16px; background:linear-gradient(135deg,#c2456b,#8e2f53); color:#fff; text-align:left}
+  .pay-min{font-size:17px; line-height:1.35; background:rgba(255,255,255,.16); border-radius:12px; padding:12px 14px; margin-bottom:16px}
+  .pay-min b{font-size:19px}
+  .pay-title{font-size:16px; font-weight:700; margin-bottom:12px}
+  .pay-label{font-size:12px; opacity:.8; text-transform:uppercase; letter-spacing:.08em}
+  .pay-num{font-size:22px; font-weight:700; letter-spacing:.06em; margin:6px 0 4px; font-variant-numeric:tabular-nums}
+  .pay-owner{font-size:15px; opacity:.95}
+  .copy{margin-top:14px; padding:13px; font-size:15px; background:#fff !important; color:var(--accent)}
+  .up{margin-top:18px; padding-top:16px; border-top:1px solid rgba(255,255,255,.3)}
+  .up-title{font-size:16px; font-weight:700; margin-bottom:12px}
+  .up-box{display:flex !important; align-items:center; justify-content:center; gap:10px; background:#fff; color:var(--accent) !important;
+    border-radius:14px; padding:18px 14px; text-align:center; font-size:16px !important; font-weight:700; cursor:pointer; word-break:break-all;
+    margin:0 !important; box-shadow:0 4px 14px rgba(0,0,0,.18); animation:pulse 1.8s ease-in-out infinite}
+  .up-box .ic{font-size:22px; line-height:1}
+  .up-box.has{background:#e9f7ef; color:#1f7a47 !important; animation:none}
+  @keyframes pulse{0%,100%{transform:scale(1); box-shadow:0 4px 14px rgba(0,0,0,.18)} 50%{transform:scale(1.03); box-shadow:0 6px 22px rgba(255,255,255,.45)}}
+  .send{margin-top:10px; padding:14px; font-size:16px; background:#ffd84d !important; color:#4a2a00}
+  .send:disabled{background:rgba(255,255,255,.35) !important; color:rgba(255,255,255,.85); opacity:1}
+  .send.done{background:#2e8b57 !important; color:#fff}
+  .up-msg{font-size:13px; margin-top:8px; min-height:16px}
+  button{
+    width:100%; margin-top:14px; border:0; border-radius:14px; padding:17px;
+    font-size:17px; font-weight:700; color:#fff; background:var(--accent); cursor:pointer;
+    transition:background .15s, opacity .15s;
+  }
+  button:hover{background:var(--accent-d)}
+  button:disabled{opacity:.6; cursor:default}
+  .note{font-size:12px; color:var(--muted); text-align:center; margin-top:14px; line-height:1.4}
+</style>
+</head>
+<body>
+<main class="card">
+  <form id="f" novalidate>
+    <h1>«Magnit Ayol — erining yagonasi»<span class="h1-sub">kursiga chegirmada yozilish uchun raqamingizni qoldiring</span></h1>
+
+    <label for="phone1">Bog'lanish uchun raqamingiz</label>
+    <div class="phone" id="box1">
+      <select class="prefix" id="cc1" aria-label="Davlat kodi"></select>
+      <input id="phone1" type="tel" inputmode="numeric" autocomplete="tel-national"
+             placeholder="90 123 45 67" maxlength="18" required>
+    </div>
+    <div class="msg" id="msg1"></div>
+
+    <label class="same"><input type="checkbox" id="same"> Telegram ham shu raqamda ochilgan</label>
+
+    <div id="tgWrap">
+      <label for="phone2">Telegram ochilgan raqamingiz</label>
+      <div class="phone" id="box2">
+        <select class="prefix" id="cc2" aria-label="Davlat kodi"></select>
+        <input id="phone2" type="tel" inputmode="numeric" autocomplete="off"
+               placeholder="90 123 45 67" maxlength="18" required>
+      </div>
+      <div class="msg" id="msg2"></div>
+    </div>
+
+    <!-- Spam-botlar uchun tuzoq: odam buni ko'rmaydi -->
+    <div class="hp" aria-hidden="true">
+      <input type="text" id="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button type="submit" id="btn">Chegirmada joy band qilish</button>
+    <p class="note">Kuratorlarimiz sizga qo'ng'iroq qilishadi yoki Telegram orqali yozishadi</p>
+  </form>
+
+  <!-- 2-qadam: raqam qoldirilgandan keyin chiqadi -->
+  <div class="step2" id="step2">
+    <div class="ok-line">✓ Raqamingiz qabul qilindi</div>
+    <div class="tariffs" id="tfBox">
+      <div class="q-title">Tarifni tanlang</div>
+      <label class="tf b1">
+        <input type="radio" name="tariff" value="Boshlang'ich" data-price="527 000">
+        <span class="tf-dot"></span>
+        <span class="tf-name">Boshlang'ich</span>
+        <span class="tf-price"><s>1 000 000 so'm</s><strong>527 000 so'm</strong></span>
+      </label>
+      <label class="tf b2">
+        <input type="radio" name="tariff" value="Trenajor PRO" data-price="2 597 000">
+        <span class="tf-dot"></span>
+        <span class="tf-name">Trenajor PRO</span>
+        <span class="tf-price"><s>4 000 000 so'm</s><strong>2 597 000 so'm</strong></span>
+      </label>
+      <label class="tf b3">
+        <input type="radio" name="tariff" value="Oflayn VIP" data-price="5 997 000">
+        <span class="tf-dot"></span>
+        <span class="tf-name">Oflayn VIP</span>
+        <span class="tf-price"><s>9 000 000 so'm</s><strong>5 997 000 so'm</strong></span>
+      </label>
+      <div class="msg" id="msgT"></div>
+    </div>
+
+    <div class="q" id="qBox">
+      <div class="q-title">Qanday to'lov qilasiz?</div>
+      <label class="opt"><input type="radio" name="money" value="Ha"> Ha, hozir to'liq to'layman</label>
+      <label class="opt"><input type="radio" name="money" value="Band"> O'rnimni band qilaman (100 000 so'm)</label>
+      <label class="opt"><input type="radio" name="money" value="Yoq"> Hozir kartamda mablag' yo'q. O'rnimni chegirmada band qilaman</label>
+      <div class="msg" id="msgQ"></div>
+    </div>
+
+    <button type="button" id="btn2">Davom etish</button>
+    <div class="final" id="finalNo">Rahmat! Kuratorlarimiz siz bilan bog'lanib, qulay to'lov yo'lini aytib berishadi.</div>
+  </div>
+
+  <!-- "Ha, hozir to'lay olaman" deganlarga yuborgandan keyin chiqadi -->
+  <div class="pay" id="pay">
+    <div class="pay-min" id="payMin"></div>
+    <div class="pay-title">💳 To'lov uchun:</div>
+    <div class="pay-label">Karta raqami</div>
+    <div class="pay-num">5614 6816 2107 1566</div>
+    <div class="pay-owner">Mirobidova Madinaxon</div>
+    <button type="button" class="copy" id="copyBtn">Karta raqamidan nusxa olish</button>
+
+    <div class="up">
+      <div class="up-title">📎 To'lov qilgach, chekni shu yerga yuklang</div>
+      <label class="up-box" id="upBox">
+        <input type="file" id="receipt" accept="image/*,application/pdf" hidden>
+        <span class="ic" id="upIc">📤</span><span id="upText">Chekni yuklash uchun bosing</span>
+      </label>
+      <button type="button" class="send" id="sendReceipt" disabled>Chekni yuborish</button>
+      <div class="up-msg" id="upMsg"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+/* ===== SOZLAMALAR ===== */
+// Google Apps Script "Web app" havolasi (apps-script.gs faylidagi yo'riqnomaga qarang)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxxI9GToR1Pu-PLwiEoJbNyLpPEtoFIDxPolyhpu0uvIyaKUkPDZpbeEHxM8oDI5KbN/exec";
+/* ====================== */
+
+const COUNTRIES = [
+  ['998','9','🇺🇿 +998'],['7','10','🇷🇺 +7'],['7','10','🇰🇿 +7'],['996','9','🇰🇬 +996'],
+  ['992','9','🇹🇯 +992'],['993','8','🇹🇲 +993'],['90','10','🇹🇷 +90'],['82','9,10','🇰🇷 +82'],
+  ['971','9','🇦🇪 +971'],['1','10','🇺🇸 +1'],['44','10','🇬🇧 +44'],['49','10,11','🇩🇪 +49'],
+  ['48','9','🇵🇱 +48'],['','','🌍 Boshqa']
+];
+const PLACEHOLDERS = {'998':'90 123 45 67','7':'912 345 67 89','996':'555 123 456','992':'93 123 4567',
+  '993':'65 123456','90':'532 123 45 67','82':'10 1234 5678','971':'50 123 4567','1':'201 555 0123',
+  '44':'7400 123456','49':'151 23456789','48':'512 345 678','':'Kod bilan: 33 612 345 678'};
+// O'zbekiston operator kodlari
+const CODES = ['20','33','50','55','61','62','65','66','67','69','70','71','72','73','74','75','76','77','78','79','88','90','91','93','94','95','97','98','99'];
+
+const digits = v => v.replace(/\D/g,'');
+
+// Har bir raqam maydoni uchun bir xil mantiq
+function makeField(n){
+  const cc = document.getElementById('cc'+n), input = document.getElementById('phone'+n),
+        box = document.getElementById('box'+n), msg = document.getElementById('msg'+n);
+  cc.innerHTML = COUNTRIES.map(([v,l,t]) => `<option value="${v}" data-len="${l}">${t}</option>`).join('');
+  const code = () => cc.value;
+  const lens = () => { const l = cc.selectedOptions[0].dataset.len; return l ? l.split(',').map(Number) : []; };
+  const maxLen = () => { const l = lens(); return l.length ? Math.max(...l) : 15; };
+  const format = d => {
+    if (code() === '998'){ d = d.slice(0,9); return [d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' '); }
+    return d.slice(0, maxLen()).replace(/(\d{3})(?=\d)/g, '$1 ');
+  };
+  const clear = () => { box.classList.remove('bad'); msg.textContent = ''; };
+  cc.addEventListener('change', () => { input.placeholder = PLACEHOLDERS[code()] || ''; input.value = format(digits(input.value)); clear(); input.focus(); });
+  input.addEventListener('input', () => {
+    let d = digits(input.value); const c = code();
+    if (c && d.startsWith(c) && d.length > maxLen()) d = d.slice(c.length);
+    if (c === '7' && d.length === 11 && d.startsWith('8')) d = d.slice(1);
+    input.value = format(d); clear();
+  });
+  return {
+    input,
+    full(){ return '+' + code() + digits(input.value); },
+    country(){ return code() === '998' ? 'UZ' : 'Chet el'; },
+    check(){
+      const d = digits(input.value), c = code(); let err = '';
+      if (!c){ if (d.length < 8 || d.length > 15) err = "Raqamni davlat kodi bilan to'liq kiriting"; }
+      else {
+        const l = lens();
+        if (!l.includes(d.length)) err = "Raqamni to'liq kiriting (" + l.join(' yoki ') + " ta raqam)";
+        else if (c === '998' && !CODES.includes(d.slice(0,2))) err = "Operator kodi noto'g'ri";
+      }
+      if (!err && /(\d)\1{6,}/.test(d)) err = "Raqam noto'g'ri ko'rinadi";
+      if (err){ box.classList.add('bad'); msg.textContent = err; }
+      return !err;
+    },
+    error(t){ box.classList.add('bad'); msg.textContent = t; }
+  };
+}
+
+const f1 = makeField(1), f2 = makeField(2);
+const same = document.getElementById('same'), tgWrap = document.getElementById('tgWrap');
+same.addEventListener('change', () => { tgWrap.style.display = same.checked ? 'none' : 'block'; });
+
+const btn = document.getElementById('btn');
+const qBox = document.getElementById('qBox'), msgQ = document.getElementById('msgQ');
+const tfBox = document.getElementById('tfBox'), msgT = document.getElementById('msgT');
+document.querySelectorAll('input[name="tariff"]').forEach(r => r.addEventListener('change', () => { tfBox.classList.remove('bad'); msgT.textContent = ''; }));
+document.querySelectorAll('input[name="money"]').forEach(r => r.addEventListener('change', () => { qBox.classList.remove('bad'); msgQ.textContent = ''; }));
+const startedAt = Date.now();
+let lastPhone = '', lastTgPhone = '', isBot = false;
+const params = new URLSearchParams(location.search);
+
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const ok1 = f1.check();
+  const ok2 = same.checked ? true : f2.check();
+  if (!ok1){ f1.input.focus(); return; }
+  if (!ok2){ f2.input.focus(); return; }
+
+  const phone = f1.full();
+  const tgPhone = same.checked ? phone : f2.full();
+  lastPhone = phone; lastTgPhone = tgPhone;
+
+  // Spam filtr: yashirin maydon to'ldirilgan yoki 2 soniyadan tez yuborilgan
+  isBot = document.getElementById('website').value !== '' || (Date.now() - startedAt) < 2000;
+
+  // Bir qurilmadan bir xil raqam qayta yuborilmasin
+  const key = 'sent_' + phone + '_' + tgPhone;
+  let already = false;
+  try { already = localStorage.getItem(key) === '1'; } catch(_) {}
+
+  btn.disabled = true; btn.textContent = 'Yuborilmoqda...';
+
+  if (!isBot && !already){
+    const ok = await post({
+      phone, tg_phone: tgPhone,
+      country: f1.country(),
+      utm_source:   params.get('utm_source')   || '',
+      utm_medium:   params.get('utm_medium')   || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      utm_content:  params.get('utm_content')  || '',
+      fbclid: params.get('fbclid') ? '1' : '',
+      page: location.href.split('?')[0],
+      referrer: document.referrer || ''
+    });
+    if (!ok){
+      btn.disabled = false; btn.textContent = 'Chegirmada joy band qilish';
+      f1.error("Internet bilan muammo. Qayta urinib ko'ring.");
+      return;
+    }
+    try { localStorage.setItem(key, '1'); } catch(_) {}
+    if (window.fbq) fbq('track', 'Lead');
+  }
+  // Raqam formasi yopiladi, 2-qadam ochiladi
+  document.getElementById('f').style.display = 'none';
+  const st = document.getElementById('step2');
+  st.style.display = 'block';
+  st.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+// 2-qadam: tarif + mablag'
+const btn2 = document.getElementById('btn2');
+btn2.addEventListener('click', async () => {
+  const tariff = document.querySelector('input[name="tariff"]:checked');
+  if (!tariff){ tfBox.classList.add('bad'); msgT.textContent = 'Tariflardan birini tanlang'; return; }
+  const money = document.querySelector('input[name="money"]:checked');
+  if (!money){ qBox.classList.add('bad'); msgQ.textContent = 'Variantlardan birini tanlang'; return; }
+
+  btn2.disabled = true; btn2.textContent = 'Yuborilmoqda...';
+  if (!isBot){
+    const ok = await post({type: 'update', phone: lastPhone, tg_phone: lastTgPhone, tariff: tariff.value, money: money.value});
+    if (!ok){ btn2.disabled = false; btn2.textContent = 'Davom etish'; msgQ.textContent = "Internet bilan muammo. Qayta urinib ko'ring."; return; }
+  }
+  btn2.textContent = '✓ Qabul qilindi'; btn2.classList.add('sent');
+  document.querySelectorAll('#step2 input').forEach(el => el.disabled = true);
+  if (money.value === 'Yoq'){
+    document.getElementById('finalNo').style.display = 'block';
+    return;
+  }
+  // To'liq yoki band qilish: karta chiqadi, summa matni farq qiladi
+  document.getElementById('payMin').innerHTML = money.value === 'Ha'
+    ? tariff.value + " tarifi: <b>" + tariff.dataset.price + " so'm</b>"
+    : "Kamida <b>100 000 so'm</b> to'lab joyingizni band qiling";
+  const p = document.getElementById('pay');
+  p.style.display = 'block';
+  p.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+async function post(data){
+  try {
+    await fetch(ENDPOINT, {
+      method: 'POST', mode: 'no-cors',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(data)
+    });
+    return true;
+  } catch(_) { return false; }
+}
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const b = document.getElementById('copyBtn'), num = '5614681621071566';
+  try { await navigator.clipboard.writeText(num); }
+  catch(_) {
+    const t = document.createElement('textarea'); t.value = num; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove();
+  }
+  b.textContent = 'Nusxa olindi ✓';
+  setTimeout(() => b.textContent = 'Karta raqamidan nusxa olish', 2000);
+});
+
+
+// ===== Chek yuklash =====
+let receiptFile = null;
+const rInput = document.getElementById('receipt'), upText = document.getElementById('upText'),
+      upBox = document.getElementById('upBox'), sendR = document.getElementById('sendReceipt'),
+      upMsg = document.getElementById('upMsg');
+
+rInput.addEventListener('change', () => {
+  const f = rInput.files[0]; upMsg.textContent = '';
+  if (!f) return;
+  if (f.type === 'application/pdf' && f.size > 8*1024*1024){ upMsg.textContent = 'PDF juda katta (8 MB gacha)'; return; }
+  receiptFile = f;
+  upText.textContent = f.name; document.getElementById('upIc').textContent = '✅';
+  upBox.classList.add('has');
+  sendR.disabled = false;
+});
+
+// Rasmni kichraytirib yuboramiz (tez yuklansin)
+function toBase64(file){
+  return new Promise((res, rej) => {
+    if (!file.type.startsWith('image/')){
+      const r = new FileReader(); r.onload = () => res({data: r.result.split(',')[1], mime: file.type, name: file.name}); r.onerror = rej; r.readAsDataURL(file); return;
+    }
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res({data: c.toDataURL('image/jpeg', 0.85).split(',')[1], mime: 'image/jpeg', name: 'chek.jpg'});
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+
+sendR.addEventListener('click', async () => {
+  if (!receiptFile) return;
+  sendR.disabled = true; sendR.textContent = 'Yuborilmoqda...';
+  try {
+    const f = await toBase64(receiptFile);
+    await fetch(ENDPOINT, {
+      method: 'POST', mode: 'no-cors',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({type: 'receipt', phone: lastPhone, tg_phone: lastTgPhone, file: f.data, mime: f.mime, name: f.name})
+    });
+    sendR.textContent = '✓ Chek yuborildi'; sendR.classList.add('done');
+    upMsg.textContent = "Rahmat! Kuratorimiz to'lovni tekshirib, siz bilan bog'lanadi.";
+    rInput.disabled = true;
+    if (window.fbq) fbq('track', 'Purchase', {currency: 'UZS', value: 0});
+  } catch(_) {
+    sendR.disabled = false; sendR.textContent = 'Chekni yuborish';
+    upMsg.textContent = "Yuborilmadi. Internetni tekshirib, qayta urinib ko'ring.";
+  }
+});
+</script>
+</body>
+</html>
